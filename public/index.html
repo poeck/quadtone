@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101113" />
+    <meta
+      name="description"
+      content="Verwandle kurze Audio-Clips lokal in Bluejay-Startmelodien für deinen FPV-Quad."
+    />
+    <title>QuadTone · Melodie-Studio</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="#studio"
+          ><img src="icon.svg" width="36" height="36" alt="" />QuadTone</a
+        >
+        <nav aria-label="Hauptnavigation">
+          <a href="#studio" class="active">Studio</a
+          ><a href="#samples">Samples</a
+          ><button id="guide-top">Anleitung</button>
+        </nav>
+        <span class="local"><i></i> Lokal im Browser</span>
+      </div>
+    </header>
+    <main id="studio">
+      <section class="intro">
+        <div>
+          <div class="eyebrow">
+            <span class="accentline"></span> FPV AUDIO LAB
+          </div>
+          <h1>Melodie-Studio<span>.</span></h1>
+          <p>Verwandle deinen Sound in eine Startmelodie für deinen Quad.</p>
+        </div>
+        <button id="upload" class="primary">
+          <span data-icon="upload"></span>Audio importieren</button
+        ><input
+          id="file"
+          type="file"
+          accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac"
+          hidden
+        />
+      </section>
+      <div class="desk">
+        <section class="panel source" aria-labelledby="source-title">
+          <div class="panelhead">
+            <h2 id="source-title"><span data-icon="wave"></span>Audioquelle</h2>
+            <span id="format" class="tag">MP3</span>
+          </div>
+          <div class="sourcebody">
+            <div class="trackhead">
+              <div class="track-icon" data-icon="music"></div>
+              <div>
+                <h3 id="title">Solar Drift</h3>
+                <span class="meta" id="trackmeta">Sample wird geladen …</span>
+              </div>
+            </div>
+            <div class="scope" id="scope">
+              <canvas
+                id="wave"
+                aria-label="Wellenform der gewählten Audiodatei"
+              ></canvas>
+              <div class="ruler" id="ruler"></div>
+            </div>
+            <div class="transport">
+              <button
+                class="play"
+                id="original"
+                aria-label="Original abspielen"
+                disabled
+              >
+                <span data-icon="play"></span></button
+              ><span class="time" id="time">0:00.0</span
+              ><span class="total" id="total"></span><span class="spacer"></span
+              ><button
+                class="plain"
+                id="trim-toggle"
+                aria-expanded="false"
+                disabled
+              >
+                <span data-icon="trim"></span>Ausschnitt
+              </button>
+            </div>
+            <div id="trim" hidden>
+              <label
+                >Start (s)<input
+                  id="start"
+                  type="number"
+                  step=".1"
+                  min="0" /></label
+              ><label
+                >Ende (s)<input
+                  id="end"
+                  type="number"
+                  step=".1"
+                  min=".1" /></label
+              ><button id="applytrim">Übernehmen</button>
+            </div>
+          </div>
+        </section>
+        <section class="panel converter">
+          <div class="panelhead">
+            <h2><span data-icon="sliders"></span>Konverter</h2>
+          </div>
+          <div class="convertbody">
+            <div class="field">
+              <span>Zielfirmware</span
+              ><b><span data-icon="chip"></span> Bluejay</b>
+            </div>
+            <div class="field">
+              <span>Ausgabeformat</span><b class="mono">RTTTL</b>
+            </div>
+            <div class="field"><span>Melodiespur</span><b>Monophon</b></div>
+            <button id="convert" class="primary wide" disabled>
+              <span data-icon="spark"></span>Melodie erzeugen
+            </button>
+            <p class="hint">
+              <span data-icon="lock"></span>Deine Audiodatei bleibt auf diesem
+              Gerät.
+            </p>
+          </div>
+        </section>
+      </div>
+      <p role="status" id="status" aria-live="polite"></p>
+      <section id="result" class="panel" hidden>
+        <div class="panelhead">
+          <h2><span data-icon="keys"></span>Melodie-Editor</h2>
+          <span id="memory" class="tag"></span>
+        </div>
+        <div class="resultbody">
+          <div class="result-actions">
+            <button class="play" id="preview" aria-label="Melodie abspielen">
+              <span data-icon="play"></span></button
+            ><span id="summary"></span
+            ><label
+              >Tempo
+              <input id="bpm" type="number" min="25" max="900" step="1" />
+              BPM</label
+            >
+          </div>
+          <div class="notes" id="notes" aria-label="Noten bearbeiten"></div>
+          <div id="edit" hidden>
+            <label>Ton<select id="pitch"></select></label
+            ><label>Dauer<select id="length"></select></label
+            ><button id="delete">Note entfernen</button>
+          </div>
+          <p id="export-message"></p>
+          <textarea
+            id="code"
+            readonly
+            aria-label="RTTTL-Code"
+            rows="2"
+          ></textarea>
+          <div class="exports">
+            <button id="download" class="primary">
+              <span data-icon="down"></span>RTTTL herunterladen</button
+            ><button id="copy">Code kopieren</button
+            ><button id="guide">Auf den Quad übertragen</button>
+          </div>
+        </div>
+      </section>
+      <section id="samples">
+        <div class="library-head">
+          <div class="eyebrow">
+            <span class="accentline"></span> SOUND LIBRARY
+          </div>
+          <h2>Sample-Tracks</h2>
+          <p>Wähle einen Track und probiere den Konverter direkt aus.</p>
+        </div>
+        <div id="cards"></div>
+      </section>
+      <footer>
+        <span>QuadTone <span class="muted">/</span> FPV Audio Lab</span
+        ><a href="license.txt">Open Source · MIT</a>
+      </footer>
+    </main>
+    <dialog id="dialog">
+      <div class="dialoghead">
+        <h2>Melodie auf den Quad übertragen</h2>
+        <button id="close" aria-label="Schließen">×</button>
+      </div>
+      <p>Für Motorregler mit Bluejay-Firmware.</p>
+      <ol>
+        <li>Erzeuge deine Melodie und wähle „Code kopieren“.</li>
+        <li>
+          Nimm die Propeller ab. Verbinde den Flugcontroller per USB und
+          versorge die ESCs nach Herstellerangabe mit Strom.
+        </li>
+        <li>
+          Öffne den ESC Configurator in einem Browser mit seriellem Zugriff,
+          verbinde den Controller und lies die ESC-Einstellungen ein.
+        </li>
+        <li>
+          Öffne den „Melody Editor“, füge den RTTTL-Code für die gewünschten
+          ESCs ein und schreibe die Melodie. Nach dem nächsten Einschalten hörst
+          du sie am Motor.
+        </li>
+      </ol>
+      <a
+        class="primary"
+        href="https://esc-configurator.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        >ESC Configurator öffnen</a
+      >
+    </dialog>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
