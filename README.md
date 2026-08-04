@@ -2,6 +2,8 @@
 
 Ein lokales Audio-Studio für FPV-Startmelodien. Lade eine MP3, wähle einen kurzen Ausschnitt, korrigiere bei Bedarf die erkannten Noten und exportiere die Melodie für Bluejay. Drei mitgelieferte Originalaufnahmen lassen sich direkt ausprobieren.
 
+![QuadTone-Studio mit der Wellenform von Solar Drift, dem Bluejay-Konverter und drei Sample-Tracks](docs/images/quadtone-studio.png)
+
 ## Lokal starten
 
 Du brauchst Git, Python 3 und einen aktuellen Browser. Klone das Repository über seine Git-Adresse. Ein lokaler Repository-Pfad oder ein Git-Bundle funktioniert ebenfalls.
